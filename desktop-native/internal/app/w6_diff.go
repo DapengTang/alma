@@ -233,8 +233,7 @@ func w6DiffSummary(c *ui.Context, p *theme.Palette, name, path, old, nw string) 
 		head = "Content"
 	}
 	ui.Column(c).Padding(13).Gap(6.5).Clip().Children(func() {
-		ui.Text(c, strings.ToUpper(head)).FontSize(textXs).LineHeight(lhXs).FontWeight(500).
-			LetterSpacing(textXs * .025).TextColor(p.MutedForeground).Unselectable()
+		mgLabelText(c, p, head).Unselectable()
 		ui.Column(c).Radius(radiusMd).Border(1, p.Border.Alpha(.6)).Background(p.Muted.Alpha(.4)).Padding(9.75).Children(func() {
 			ui.Text(c, path).Font(theme.FontMono).FontSize(textXs).LineHeight(lhXs).TextColor(p.MutedForeground).
 				TextAlign(ui.Start).MaxLines(1).Ellipsis("…").Selectable()

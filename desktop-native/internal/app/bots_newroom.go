@@ -208,7 +208,7 @@ func (a *App) botsNewRoomCreate() {
 		a.update(func() {
 			nr.busy = false
 			if err != nil {
-				nr.err = err.Error()
+				nr.err = d6ErrText(err)
 				return
 			}
 			nr.open = false

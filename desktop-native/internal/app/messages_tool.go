@@ -273,8 +273,7 @@ func msgArgLanguage(key, hint string) string {
 }
 
 func (a *App) msgSectionTitle(c *ui.Context, p *theme.Palette, key, fb string) {
-	ui.Text(c, strings.ToUpper(i18n.T(key, fb))).FontSize(textXs).LineHeight(lhXs).FontWeight(500).
-		LetterSpacing(textXs * .025).TextColor(p.MutedForeground).Unselectable()
+	mgLabelText(c, p, i18n.T(key, fb)).Unselectable()
 }
 
 // msgFence fences code for the Markdown renderer, longer than any run of
