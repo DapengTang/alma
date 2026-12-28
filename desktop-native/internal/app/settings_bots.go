@@ -66,9 +66,10 @@ type botsSettingsState struct {
 	chanName       string
 
 	// Create room form
-	roomTitle   string
-	roomBudget  string
-	roomMembers map[string]bool
+	roomWorkspaceID string
+	roomTitle       string
+	roomBudget      string
+	roomMembers     map[string]bool
 
 	// "Delete Bot…" confirmation
 	del botDeleteConfirm
@@ -856,6 +857,7 @@ func (a *App) botsRoomsCard(c *ui.Context, p *theme.Palette, st *botsSettingsSta
 				ui.Text(c, T("settings.bots.budget", "Budget $:")).FontSize(textXs).TextColor(p.MutedForeground)
 				g3ShellInput(c.Key("nr-budget"), p, &st.roomBudget, T("settings.bots.none", "None")).Width(68)
 			})
+			a.botsRoomProjectPicker(c, p, "settings-room-project", &st.roomWorkspaceID)
 			ui.Row(c).Gap(6).Wrap().AlignItems(ui.Center).Children(func() {
 				ui.Text(c, T("settings.bots.members", "Members:")).FontSize(textXs).TextColor(p.MutedForeground)
 				for _, b := range a.bots.bots {
@@ -1115,6 +1117,9 @@ func (a *App) botsCreateRoom(st *botsSettingsState) {
 		"title":        strings.TrimSpace(st.roomTitle),
 		"memberBotIds": members,
 	}
+	if st.roomWorkspaceID != "" {
+		body["workspaceId"] = st.roomWorkspaceID
+	}
 	if v, err := strconv.ParseFloat(strings.TrimSpace(st.roomBudget), 64); err == nil && v >= 0 {
 		body["budgetUsd"] = v
 	}
@@ -1128,6 +1133,7 @@ func (a *App) botsCreateRoom(st *botsSettingsState) {
 				return
 			}
 			st.roomTitle = ""
+			st.roomWorkspaceID = ""
 			a.fetchThreads()
 			a.botsChanged()
 			a.d6OpenThread(room.ThreadID)
